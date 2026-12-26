@@ -9,3 +9,10 @@ resource "azurerm_virtual_network" "vnet" {
     location            = "East US"
     resource_group_name = "rg-terraform"
 }
+
+resource "azurerm_subnet" "subnets" {
+    name                 = "subnet-terraform"
+    virtual_network_name = azurerm_virtual_network.vnet.name
+    resource_group_name  = "rg-terraform"
+    address_prefixes     = ["10.20.1.0/24"]
+}
